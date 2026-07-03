@@ -1,0 +1,103 @@
+{
+  "source": "live-scrape",
+  "url": "https://udyamregistration.gov.in/UdyamRegistration.aspx",
+  "scraped_at": "2026-07-03T06:23:22.408Z",
+  "steps": [
+    {
+      "step": 1,
+      "title": "Aadhaar Verification",
+      "fields": [
+        {
+          "id": "__EVENTTARGET",
+          "name": "__EVENTTARGET",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "__EVENTARGUMENT",
+          "name": "__EVENTARGUMENT",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "__VIEWSTATE",
+          "name": "__VIEWSTATE",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "__VIEWSTATEGENERATOR",
+          "name": "__VIEWSTATEGENERATOR",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "__VIEWSTATEENCRYPTED",
+          "name": "__VIEWSTATEENCRYPTED",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "__EVENTVALIDATION",
+          "name": "__EVENTVALIDATION",
+          "type": "hidden",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "ctl00_ContentPlaceHolder1_txtadharno",
+          "name": "ctl00$ContentPlaceHolder1$txtadharno",
+          "type": "text",
+          "label": "",
+          "placeholder": "Your Aadhaar No",
+          "maxlength": 12,
+          "required": false
+        },
+        {
+          "id": "ctl00_ContentPlaceHolder1_txtownername",
+          "name": "ctl00$ContentPlaceHolder1$txtownername",
+          "type": "text",
+          "label": "",
+          "placeholder": "Name as per Aadhaar",
+          "maxlength": 100,
+          "required": false
+        },
+        {
+          "id": "ctl00_ContentPlaceHolder1_chkDecarationA",
+          "name": "ctl00$ContentPlaceHolder1$chkDecarationA",
+          "type": "checkbox",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        },
+        {
+          "id": "ctl00_ContentPlaceHolder1_btnValidateAadhaar",
+          "name": "ctl00$ContentPlaceHolder1$btnValidateAadhaar",
+          "type": "submit",
+          "label": "",
+          "placeholder": "",
+          "maxlength": null,
+          "required": false
+        }
+      ]
+    }
+  ]
+}

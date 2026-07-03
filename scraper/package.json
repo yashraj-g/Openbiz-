@@ -1,0 +1,13 @@
+{
+  "name": "udyam-scraper",
+  "version": "1.0.0",
+  "description": "Web scraper for Udyam Registration Portal form fields",
+  "main": "scraper.js",
+  "scripts": {
+    "scrape": "node scraper.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "cheerio": "^1.0.0"
+  }
+}

@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// Prisma v7: connection URL is now configured in prisma.config.ts
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// Stores each Udyam registration form submission
+model UdyamSubmission {
+  id                 String   @id @default(uuid())
+  
+  // ── Step 1: Aadhaar ─────────────────────────────────────────────────────
+  /// 12-digit Aadhaar number (stored as string to preserve leading zeros)
+  aadhaar_number     String   @db.VarChar(12)
+  /// Entrepreneur name as on Aadhaar card
+  entrepreneur_name  String   @db.VarChar(100)
+  /// Whether Aadhaar OTP has been successfully verified
+  aadhaar_verified   Boolean  @default(false)
+  
+  // ── Step 2: PAN ──────────────────────────────────────────────────────────
+  /// Organisation type (Proprietorship, LLP, etc.)
+  organization_type  String?  @db.VarChar(50)
+  /// 10-character PAN number (format: AAAAA9999A)
+  pan_number         String?  @db.VarChar(10)
+  /// Whether PAN has been validated
+  pan_verified       Boolean  @default(false)
+  
+  // ── Metadata ──────────────────────────────────────────────────────────────
+  /// Overall submission status
+  status             String   @default("pending") @db.VarChar(20)
+  /// Client IP address (for auditing)
+  ip_address         String?  @db.VarChar(45)
+  /// Session token used to link multi-step form
+  session_token      String?  @db.VarChar(64)
+  
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime @updatedAt @db.Timestamptz(6)
+
+  @@index([aadhaar_number])
+  @@index([pan_number])
+  @@index([session_token])
+  @@map("udyam_submissions")
+}
+
+/// Tracks OTP sessions for Aadhaar verification
+model OtpSession {
+  id             String   @id @default(uuid())
+  /// The session token linking to UdyamSubmission
+  session_token  String   @unique @db.VarChar(64)
+  /// Hashed Aadhaar (never store plaintext Aadhaar in OTP table)
+  aadhaar_hash   String   @db.VarChar(64)
+  /// OTP value (in production, store only hash; demo stores plaintext)
+  otp_value      String   @db.VarChar(6)
+  /// Whether this OTP has been used
+  used           Boolean  @default(false)
+  /// OTP expiry time
+  expires_at     DateTime @db.Timestamptz(6)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([session_token])
+  @@map("otp_sessions")
+}
